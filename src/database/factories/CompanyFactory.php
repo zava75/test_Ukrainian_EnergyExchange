@@ -1,0 +1,37 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Company;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Company>
+ */
+class CompanyFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => $this->faker->company(),
+            'edrpou' => str_pad(
+                $this->faker->unique()->numberBetween(10000000, 99999999),
+                10,
+                '0',
+                STR_PAD_LEFT
+            ),
+            'address' => sprintf(
+                '%s,Україна,м.%s,вул.%s,%s',
+                $this->faker->postcode(),
+                $this->faker->city(),
+                $this->faker->streetName(),
+                $this->faker->buildingNumber()
+            ),
+        ];
+    }
+}
